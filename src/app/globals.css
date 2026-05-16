@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #002d62;
+  --navy-mid: #003d82;
+  --navy-deep: #001a38;
+  --gold: #c9a227;
+  --gold-light: #e4c76b;
+  --gold-pale: #f5ecd4;
+  --cream: #faf6ef;
+  --cream-dark: #f0e8da;
+  --wheat: #d4b896;
+  --surface: #ffffff;
+  --ink: #1a120c;
+  --muted: #5a5348;
+  --accent: var(--navy);
+  --accent-dark: var(--navy-deep);
+  --line: #e5ddd0;
+  --success: #2d6a4f;
+  --danger: #9b2226;
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+.bakery-grain {
+  background-color: var(--cream);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+.bakery-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  box-shadow:
+    0 1px 2px rgb(0 45 98 / 4%),
+    0 8px 24px rgb(0 45 98 / 6%);
+}
+
+.bakery-card-gold {
+  border-color: rgb(201 162 39 / 35%);
+  box-shadow:
+    0 1px 2px rgb(0 45 98 / 4%),
+    0 8px 32px rgb(201 162 39 / 12%);
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, var(--navy-mid) 0%, var(--navy) 100%);
+  color: white;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+  box-shadow: 0 4px 14px rgb(0 45 98 / 25%);
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow: 0 6px 20px rgb(0 45 98 / 32%);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-gold {
+  background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
+  color: var(--navy-deep);
+  font-weight: 700;
+}
+
+.gold-rule {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold) 20%,
+    var(--gold-light) 50%,
+    var(--gold) 80%,
+    transparent
+  );
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 1;
+}

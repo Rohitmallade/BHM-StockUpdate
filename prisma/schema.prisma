@@ -1,0 +1,77 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum Role {
+  ADMIN
+  STORE
+}
+
+model Store {
+  id          String       @id @default(cuid())
+  name        String       @unique
+  slug        String       @unique
+  storeNo     String
+  tour        Int
+  lager       Int
+  frisch      Int
+  users       User[]
+  submissions Submission[]
+  createdAt   DateTime     @default(now())
+}
+
+model Product {
+  id         String            @id @default(cuid())
+  name       String
+  category   String
+  sortOrder  Int
+  isActive   Boolean           @default(true)
+  items      SubmissionItem[]
+  createdAt  DateTime          @default(now())
+
+  @@unique([name, category])
+  @@index([isActive, sortOrder])
+}
+
+model User {
+  id           String       @id @default(cuid())
+  email        String       @unique
+  passwordHash String
+  name         String
+  role         Role
+  storeId      String?
+  store        Store?       @relation(fields: [storeId], references: [id])
+  submissions  Submission[]
+  createdAt    DateTime     @default(now())
+}
+
+model Submission {
+  id          String           @id @default(cuid())
+  storeId     String
+  store       Store            @relation(fields: [storeId], references: [id])
+  submittedById String
+  submittedBy User             @relation(fields: [submittedById], references: [id])
+  businessDate String
+  submittedAt DateTime         @default(now())
+  items       SubmissionItem[]
+
+  @@index([storeId, businessDate])
+  @@index([businessDate])
+}
+
+model SubmissionItem {
+  id           String     @id @default(cuid())
+  submissionId String
+  submission   Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  productId    String
+  product      Product    @relation(fields: [productId], references: [id])
+  quantity     Int
+
+  @@index([submissionId])
+  @@index([productId])
+}
